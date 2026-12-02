@@ -1,487 +1,435 @@
-" ---------------------------------------------------------------------------- "
-"
-"  vim.rc
+" ============================================================================ "
+"  .vimrc
 "  Author: Matthias Thubauville
 "
-"  Thanks to Plug this .vimrc file is completly independent of any other files
-"  It is enough to just ship this file!
-"
+"  Self-contained configuration managed via vim-plug:
 "  https://github.com/junegunn/vim-plug
 "
-"  Make sure you have the following tools installed:
+"  Requirements:
 "  - git
 "  - curl
-"
-" ---------------------------------------------------------------------------- "
+" ============================================================================ "
 
-" ---------------------------- First things first ---------------------------- "
-" put this line first in ~/.vimrc
-set nocompatible | filetype indent plugin on | syn on
-" Change the <leader> key to more German-keyboard-friendly key
-let mapleader=","
-let maplocalleader="\\"
 
-" ------------------------------ Plug setup ---------------------------------- "
+" ---------------------------- First Things First ---------------------------- "
+
+set nocompatible
+set encoding=utf-8
+scriptencoding utf-8
+
+" Use comma as <leader> (more ergonomic on German keyboards)
+let mapleader      = ','
+let maplocalleader = '\'
+
+" Clear custom autocmds whenever .vimrc is reloaded
+augroup vimrc
+  autocmd!
+augroup END
+
+
+" -------------------------------- Plug Setup -------------------------------- "
+
 if empty(glob('~/.vim/autoload/plug.vim'))
-  silent !curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-  autocmd VimEnter * PlugInstall | source $MYVIMRC
+  silent !curl -fLo ~/.vim/autoload/plug.vim --create-dirs
+        \ https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+  autocmd vimrc VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
 call plug#begin('~/.vim/plugged')
-" Themes
-Plug 'altercation/vim-colors-solarized'
-Plug 'morhetz/gruvbox'
-" Plugins
-" Plug 'airblade/vim-gitgutter' " Inline Git Diff
-" Plug 'garbas/vim-snipmate' | Plug 'MarcWeber/vim-addon-mw-utils' " Snippets
-" Plug 'inside/vim-search-pulse' " Highlight line after search
-" Plug 'jceb/vim-orgmode' | Plug 'tpope/vim-speeddating' | Plug 'vim-scripts/utl.vim' | Plug 'tpope/vim-repeat' " Org Mode
-" Plug 'mtth/scratch.vim' " Scratchpad with gs
-Plug 'AndrewRadev/linediff.vim' " Use :Linediff to diff lines marked before
-Plug 'Lokaltog/vim-easymotion' " Easy motion, invoced by using 's'
-Plug 'Raimondi/delimitMate' " Close brackets, quotes, etc
-Plug 'avakhov/vim-yaml' " Yaml Syntax
-Plug 'bling/vim-airline' " Lightweight status line
-Plug 'bronson/vim-trailing-whitespace' " Trailing Whitespaces
-Plug 'conradirwin/vim-bracketed-paste' " Bracketed Paste
-Plug 'ctrlpvim/ctrlp.vim' " Search files quickly
-Plug 'ekalinin/Dockerfile.vim' " Syntax Highlighting for Dockerfiles
-Plug 'ervandew/supertab' | Plug 'tomtom/tlib_vim' " Tab completion for everything
-Plug 'godlygeek/tabular' " Manage your alignments
-Plug 'hashivim/vim-terraform' " Terraform
-Plug 'honza/vim-snippets' " Install a bunch of predefined snippets
-Plug 'inkarkat/vim-AdvancedSorters' " Sort blocks of text
-Plug 'inkarkat/vim-ingo-library' " Library for AdvancedSorters
-Plug 'itspriddle/vim-shellcheck' " ShellCheck
-Plug 'jlanzarotta/bufexplorer' " Buffer explorer
-Plug 'junegunn/fzf.vim' " Enable FZF VIM plugin
-Plug 'junegunn/vim-easy-align' " EasyAlign
-Plug 'kshenoy/vim-signature' " Pluggin to toggle marks using 'm' and a mark letter
-Plug 'majutsushi/tagbar' " Tagbar, requires exuberant-ctags
-Plug 'martinda/Jenkinsfile-vim-syntax' " Syntax for Jenkinsfile
-Plug 'mattn/emmet-vim' " Essential toolkit for web-developers
-Plug 'mhinz/vim-startify' " Startify
-Plug 'mileszs/ack.vim' " Ack Vim
-Plug 'mustache/vim-mustache-handlebars' " Mustache and Handlebars (Kubernetes Charts)
-Plug 'nathanaelkane/vim-indent-guides' " Optical help for intentation - Default mapping for toggling is <Leader>ig
-Plug 'plasticboy/vim-markdown' " Markdown syntax
-Plug 'rodjek/vim-puppet' " Puppet
-Plug 'scrooloose/syntastic' " Syntax checking
-Plug 'tomtom/tcomment_vim' " Quickly comment and uncomment lines
-Plug 'tpope/vim-fugitive' " Vim git warpper, http://vimcasts.org/episodes/fugitive-vim-resolving-merge-conflicts-with-vimdiff/
-Plug 'tpope/vim-vinegar' " Explore and modify your filesystem
-Plug 'vim-ruby/vim-ruby' " Vim Ruby
-Plug 'vim-scripts/Gundo' " Graphical undo
-Plug 'vim-scripts/LineJuggler' | Plug 'vim-scripts/ingo-library' | Plug 'vim-scripts/visualrepeat' " LineJuggler
-Plug 'vim-scripts/Mark--Karkat' " Allows to highlight multiple words simultaneously
-Plug 'will133/vim-dirdiff' " Recusively compare direcotires
+
+  " Themes
+  Plug 'altercation/vim-colors-solarized'
+  Plug 'morhetz/gruvbox'
+
+  " Plugins
+  Plug 'AndrewRadev/linediff.vim'               " :Linediff to diff selected line ranges
+  Plug 'Raimondi/delimitMate'                   " Auto-close brackets, quotes, etc.
+  Plug 'avakhov/vim-yaml'                       " YAML syntax
+  Plug 'bronson/vim-trailing-whitespace'        " Highlight and fix trailing whitespace
+  Plug 'dense-analysis/ale'                     " Asynchronous syntax checking / linting
+  Plug 'easymotion/vim-easymotion'              " Quick jump motions (invoked with 's')
+  Plug 'ekalinin/Dockerfile.vim'                " Dockerfile syntax highlighting
+  Plug 'ervandew/supertab'                      " Tab completion
+  Plug 'godlygeek/tabular'                      " Text alignment (:Tabularize)
+  Plug 'hashivim/vim-terraform'                 " Terraform syntax & tooling
+  Plug 'inkarkat/vim-AdvancedSorters'           " Sort blocks of text
+  Plug 'inkarkat/vim-LineJuggler'               " Move/duplicate lines and blocks
+  Plug 'inkarkat/vim-ingo-library'              " Shared library for inkarkat plugins
+  Plug 'inkarkat/vim-mark'                      " Highlight multiple words simultaneously
+  Plug 'inkarkat/vim-visualrepeat'              " Repeat visual-mode commands with '.'
+  Plug 'jlanzarotta/bufexplorer'                " Buffer explorer
+  Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }  " FZF binary & runtime plugin
+  Plug 'junegunn/fzf.vim'                       " FZF Vim commands (:Files, :Buffers, :Rg, ...)
+  Plug 'junegunn/vim-easy-align'                " Interactive text alignment
+  Plug 'kshenoy/vim-signature'                  " Display and toggle marks in the gutter
+  Plug 'martinda/Jenkinsfile-vim-syntax'        " Jenkinsfile syntax
+  Plug 'mattn/emmet-vim'                        " HTML/CSS abbreviation expansion
+  Plug 'mbbill/undotree'                        " Graphical undo tree (pure Vimscript)
+  Plug 'mhinz/vim-startify'                     " Start screen with bookmarks & MRU files
+  Plug 'mileszs/ack.vim'                        " Search via rg/ag into quickfix list
+  Plug 'mustache/vim-mustache-handlebars'       " Mustache & Handlebars (Helm/K8s templates)
+  Plug 'nathanaelkane/vim-indent-guides'        " Visual indentation guides (<leader>ig)
+  Plug 'preservim/tagbar'                       " Code outline sidebar (requires ctags)
+  Plug 'preservim/vim-markdown'                 " Markdown syntax & folding
+  Plug 'rodjek/vim-puppet'                      " Puppet syntax
+  Plug 'tomtom/tcomment_vim'                    " Quickly comment / uncomment lines
+  Plug 'tpope/vim-fugitive'                     " Git wrapper (http://vimcasts.org/episodes/fugitive-vim-resolving-merge-conflicts-with-vimdiff/)
+  Plug 'tpope/vim-vinegar'                      " Enhanced netrw filesystem explorer
+  Plug 'vim-airline/vim-airline'                " Lightweight status & tab line
+  Plug 'vim-ruby/vim-ruby'                      " Ruby syntax & indentation
+  Plug 'will133/vim-dirdiff'                    " Recursively compare directories
+
 call plug#end()
 
-" ---------------------------------------------------------------------------- "
-" Replaced because there are better alternatives
-" github:Lokaltog/vim-powerline " Replaced by vim-airline
-" github:vim-scripts/multisearch.vim " Replaced by Mark--Karkat
-" github:scrooloose/nerdtree " Replaced by vinegar
 
-" FileLine: Causes errors when opening multiple files
-" Allows to open files at a certain line using the :<linenumeber syntax>
-" github:bogado/file-line
+" ------------------------------- F1-F12 Keys -------------------------------- "
+" F1:  Help (built-in)
+" F2:  -
+" F3:  -
+" F4:  -
+" F5:  Toggle relative line numbers
+" F6:  Toggle Undotree
+" F7:  Open BufExplorer (vertical split)
+" F8:  Toggle Tagbar
+" F9:  -
+" F10: Toggle light / dark background (:Invbg)
+" F11: -
+" F12: -
 
-" Mercurial wrapper for vim
-" ludovicchabant/vim-lawrencium
+nnoremap <F5>  :set relativenumber!<CR>
+nnoremap <F6>  :UndotreeToggle<CR>
+nnoremap <F7>  :BufExplorerVerticalSplit<CR>
+nnoremap <F8>  :TagbarToggle<CR>
+nnoremap <F10> :Invbg<CR>
 
-" Align stuff
-" junegunn/vim-easy-align
 
-" Omnicomplete but for C++
-" vim-scripts/OmniCppComplete
+" ----------------------------- Plugin Settings ------------------------------ "
 
-" Review patch files direcly in vim
-" junkblocker/patchreview-vim
-" ---------------------------------------------------------------------------- "
-
-" ---------------------------------------------------------------------------- "
-"  F1-F12 Keys
-"
-" F1: Help
-" F2:
-" F3:
-" F4:
-" --
-" F5: Number toggle
-nnoremap <F5> :set relativenumber!<CR>
-" F6: Open Gundo
-nnoremap <F6> :GundoToggle<CR>
-" F7: Enter BufExplorer
-nmap <F7> :BufExplorerVerticalSplit<CR>
-" F8: Tagbar
-nmap <F8> :TagbarToggle<CR>
-" --
-" F9: GitGutter
-let g:gitgutter_enabled = 0
-map <F9> :GitGutterToggle<CR>
-" F10:
-" F11:
-" F12:
-" ---------------------------------------------------------------------------- "
-
-" -------------------------------- Plugin Settings --------------------------- "
 " FZF
-" Default layout
 let g:fzf_layout = { 'down': '~50%' }
-" Augmenting Ag command using fzf#vim#with_preview function
-"   :Ag  - Start fzf with hidden preview window that can be enabled with "?" key
-"   :Ag! - Start fzf in fullscreen and display the preview window above
+nnoremap <C-p>     :Files<CR>
+nnoremap <leader>b :Buffers<CR>
+
+" Augment :Ag with a toggleable preview window:
+"   :Ag  - hidden preview on the right (toggle with '?')
+"   :Ag! - fullscreen with preview window above
 command! -bang -nargs=* Ag
-  \ call fzf#vim#ag(<q-args>,
-  \                 <bang>0 ? fzf#vim#with_preview({'options': '--delimiter : --nth 4..'}, 'up:60%')
-  \                         : fzf#vim#with_preview({'options': '--delimiter : --nth 4..'}, 'right:50%:hidden', '?'),
-  \                 <bang>0)
+      \ call fzf#vim#ag(<q-args>,
+      \   <bang>0 ? fzf#vim#with_preview({'options': '--delimiter : --nth 4..'}, 'up:60%')
+      \           : fzf#vim#with_preview({'options': '--delimiter : --nth 4..'}, 'right:50%:hidden', '?'),
+      \   <bang>0)
 
-" Org Mode
-let g:org_agenda_files = ['~/org/*.org']
-let g:org_heading_shade_leading_stars = 0
-let g:org_todo_keywords=['TODO', 'INPROGRESS', '|', 'DONE', 'DELEGATED']
-let g:org_tag_column=120
+" Trailing whitespace
+nnoremap <leader>w :FixWhitespace<CR>
+xnoremap <leader>w :FixWhitespace<CR>
 
-" Remove trailing whitespaces
-nmap <leader>w :FixWhitespace<CR>
-vmap <leader>w :FixWhitespace<CR>
-
-" Enable emmet just for html/css
+" Emmet (HTML/CSS only)
 let g:user_emmet_install_global = 0
-autocmd FileType html,css EmmetInstall
-
-" Make split in fugitive always veritcal
-set diffopt+=vertical
+autocmd vimrc FileType html,css EmmetInstall
 
 " Airline
 let g:airline#extensions#tabline#enabled = 1
 
-" CtrlP
-nnoremap <leader>b :CtrlPBuffer<CR>
-
-" Vim Ack
-if executable('ag')
+" Ack (prefer ripgrep, fall back to ag)
+if executable('rg')
+  let g:ackprg = 'rg --vimgrep'
+elseif executable('ag')
   let g:ackprg = 'ag --vimgrep'
 endif
 
-" Vim indent guide
-let g:indent_guides_enable_on_vim_startup=1
+" Indent guides
+let g:indent_guides_enable_on_vim_startup = 1
 " let g:indent_guides_auto_colors = 0
-" autocmd VimEnter,Colorscheme * :hi IndentGuidesOdd  guibg=red   ctermbg=3
-" autocmd VimEnter,Colorscheme * :hi IndentGuidesEven guibg=green ctermbg=4
+" autocmd vimrc VimEnter,Colorscheme * hi IndentGuidesOdd  guibg=red   ctermbg=3
+" autocmd vimrc VimEnter,Colorscheme * hi IndentGuidesEven guibg=green ctermbg=4
 
 " EasyMotion
-let g:EasyMotion_do_mapping = 0 " Disable default mappings
-" Bi-directional find motion
-" Jump to anywhere you want with minimal keystrokes, with just one key binding.
-" `s{char}{label}`
-" nmap s <Plug>(easymotion-s)
-" or
-" `s{char}{char}{label}`
-" Need one more keystroke, but on average, it may be more comfortable.
-nmap s <Plug>(easymotion-s2)
-" Turn on case sensitive feature
-let g:EasyMotion_smartcase = 1
-" JK motions: Line motions
-map <Leader>j <Plug>(easymotion-j)
-map <Leader>k <Plug>(easymotion-k)
+let g:EasyMotion_do_mapping = 0               " Disable default mappings
+let g:EasyMotion_smartcase  = 1               " Case-sensitive when uppercase is typed
+" Bi-directional 2-char jump: s{char}{char}{label}
+" (Alternative 1-char jump: nmap s <Plug>(easymotion-s))
+nmap s         <Plug>(easymotion-s2)
+map  <leader>j <Plug>(easymotion-j)
+map  <leader>k <Plug>(easymotion-k)
 
-" Snipmate
-let g:snips_author = "Matthias Thubauville"
-
-" Syntastic
-set statusline+=%#warningmsg#
-" set statusline+=%{SyntasticStatuslineFlag()}
-set statusline+=%*
-let g:syntastic_enable_signs=1
-let g:syntastic_quiet_messages = {'level': 'warnings'}
-let g:syntastic_auto_loc_list=1
-"To enable Just puppet-lint and disable the parser uncomment next line
-" let g:syntastic_puppet_checkers=['puppetlint']
+" ALE (asynchronous linting)
+let g:ale_set_signs           = 1
+let g:ale_set_loclist         = 1
+let g:ale_open_list           = 0
+let g:ale_lint_on_enter       = 0
+let g:ale_lint_on_text_changed = 'never'
+let g:ale_lint_on_insert_leave = 1
+let g:ale_lint_on_save        = 1
 
 " Tagbar
 let g:tagbar_autoclose = 1
 let g:tagbar_autofocus = 1
 
 " Startify
-let g:startify_bookmarks = [ {'vimrc': '~/.vimrc'}, {'bashrc': '~/.bashrc'} ]
-autocmd User Startified nnoremap <buffer> u :PlugUpdate<cr>
-autocmd User Startified nnoremap <buffer> U :PlugUpgrade<cr>
-
-" ---------------------------------------------------------------------------- "
-
-" ------------------------------- General Settings --------------------------- "
-" Use the old regex engine, the new one seems to have trouble with ruby files
-" set regexpengine=1
-" Allow to switch buffers without saving them
-set hidden
-" Folder for backups
-set backupdir=~/.vimbackup
-if !isdirectory($HOME.'/.vimbackup')
-  silent call mkdir ($HOME.'/.vimbackup', 'p')
+let g:startify_bookmarks = [{'vimrc': '~/.vimrc'}]
+if filereadable(expand('~/.zshrc'))
+  call add(g:startify_bookmarks, {'zshrc': '~/.zshrc'})
 endif
-" Make arrow and other keys work
-if !has('win32') && !has('win64')
-  set term=$TERM
+if filereadable(expand('~/.bashrc'))
+  call add(g:startify_bookmarks, {'bashrc': '~/.bashrc'})
 endif
-" automatically enable mouse usage
-"set mouse=a
-scriptencoding utf-8
-" allow for cursor beyond last character
-set virtualedit=onemore
-" Store a ton of history (default is 20)
-set history=1000
-" maximum number of changes that can be undone
-set undolevels=1000
-" only show 15 tabs
-set tabpagemax=15
-" display the current mode
-"set showmode
-" backspace for dummys
-set backspace=indent,eol,start
-" the /g flag on :s substitutions by default
-set gdefault
-"set list
-" don't use tabs for indentation, but SPACES !!!
-set expandtab
-" use indents of 2 spaces
-set shiftwidth=2
-" an indentation every four columns
-set tabstop=2
-" let backspace delete indent
-set softtabstop=2
-" Autobackup on
+autocmd vimrc User Startified nnoremap <buffer> u :PlugUpdate<CR>
+autocmd vimrc User Startified nnoremap <buffer> U :PlugUpgrade<CR>
+
+
+" ----------------------------- General Settings ----------------------------- "
+
+" Buffers, editing & history
+set hidden                                    " Switch buffers without saving
+set virtualedit=onemore                       " Allow cursor one column past end of line
+set backspace=indent,eol,start                " Intuitive backspace in Insert mode
+set history=1000                              " Command-line history size
+set undolevels=1000                           " Maximum undo steps
+set tabpagemax=15                             " Maximum tabs opened with -p
+" set mouse=a                                 " Enable mouse support
+" set regexpengine=1                          " Fallback regex engine (if Ruby syntax slows down)
+" set showmode                                " Display current mode (handled by airline)
+" set list                                    " Show invisible characters
+
+" Centralized backup, swap, and persistent undo directories
+for s:dir in ['backup', 'swap', 'undo']
+  let s:path = expand('~/.vim/' . s:dir)
+  if !isdirectory(s:path)
+    silent call mkdir(s:path, 'p')
+  endif
+endfor
+unlet s:dir s:path
+
 set backup
-" Disable Ex mode
-nnoremap Q <nop>
-" Source the vimrc file after saving it
-" if has("autocmd")
-"   autocmd bufwritepost .vimrc source $MYVIMRC
-" endif
-" Make diff ignore whitespaces
-set diffopt+=iwhite
-set diffexpr=""
-" Equalize splits automatically when window is resized
-autocmd VimResized * wincmd =
-" Make YAML usable
-autocmd FileType yaml setlocal ts=2 sts=2 sw=2 expandtab
-" ---------------------------------------------------------------------------- "
+set backupdir=~/.vim/backup
+set directory=~/.vim/swap//
+if has('persistent_undo')
+  set undodir=~/.vim/undo//
+  set undofile
+endif
 
-" ------------------------------- Interface Settings ------------------------ "
-" do not enter linebreaks in newly written text
-set textwidth=0
-set wrapmargin=0
-" wrap long lines
-"set wrap
-" wrap only at blank characters or !@*-+;:,./?
-"set linebreak
-" No extra spaces between rows
-set linespace=0
-" Line numbers on
-set number
-" show matching brackets/parenthesis
-set showmatch
-" find as you type search
-set incsearch
-" highlight search terms
-set hlsearch
-" windows can be 0 line high
-set winminheight=0
-" case insensitive search
-set ignorecase
-" case sensitive when uc present
-set smartcase
-" show list instead of just completing
-set wildmenu
-" command <Tab> completion, list matches, then longest common part, then all.
-set wildmode=list:longest,full
-" backspace and cursor keys wrap to
-set whichwrap=b,s,h,l,<,>,[,]
-" lines to scroll when cursor leaves screen
-" minimum limes to keep above and below cursor
-set scrolloff=3
-" indent at the same level of the previous line
+" Indentation (2 spaces, no hard tabs)
+set expandtab
+set shiftwidth=2
+set tabstop=2
+set softtabstop=2
 set autoindent
-" Show vim-powerline
-set laststatus=2
-" Clear terminal after closing vim
-au VimLeave * :!clear
-" ---------------------------------------------------------------------------- "
 
-" --------------------------- Folding & Functions ---------------------------- "
-" Fold Methods
-" auto fold code
+" Diff behavior (vertical splits, ignore whitespace, modern algorithms)
+set diffopt+=vertical,iwhite
+if has('patch-8.1.0360')
+  set diffopt+=algorithm:patience
+endif
+if has('patch-9.1.1009')
+  set diffopt+=linematch:60
+endif
+
+" General autocmds
+" Auto-equalize splits on terminal resize
+autocmd vimrc VimResized * wincmd =
+" Enforce 2-space indentation for YAML
+autocmd vimrc FileType yaml setlocal ts=2 sts=2 sw=2 expandtab
+" autocmd vimrc BufWritePost .vimrc source $MYVIMRC
+
+
+" ---------------------------- Interface Settings ---------------------------- "
+
+" Layout & wrapping
+set number                                    " Show line numbers
+set laststatus=2                              " Always display status line (vim-airline)
+set winminheight=0                            " Allow collapsed splits (0 lines tall)
+set textwidth=0                               " Do not auto-insert hard linebreaks
+set wrapmargin=0
+" set wrap                                    " Soft-wrap long lines
+" set linebreak                               " Wrap only at word boundaries
+if has('gui_running')
+  set linespace=0                             " No extra vertical spacing between rows
+endif
+
+" Search & matching
+set showmatch                                 " Briefly jump to matching bracket
+set incsearch                                 " Incremental search as you type
+set hlsearch                                  " Highlight all search matches
+set ignorecase                                " Case-insensitive search...
+set smartcase                                 " ...unless pattern contains uppercase
+
+" Command-line completion
+set wildmenu                                  " Enhanced tab-completion menu
+set wildmode=list:longest,full                " List matches, complete longest common prefix, then cycle
+
+" Cursor & scrolling
+set whichwrap=b,s,h,l,<,>,[,]                 " Allow backspace/arrows/h/l to wrap across lines
+set scrolloff=3                               " Keep at least 3 lines visible above/below cursor
+
+
+" ---------------------------- Folding & Helpers ----------------------------- "
+
+" Fold method references:
 " set foldenable
-" set foldmethod=manual
-" set foldmethod=indent
-" set foldmethod=syntax
-" set foldmethod=marker
-" Function to toggle the folding mode between syntax and manual
+" set foldmethod=manual | indent | syntax | marker
+
+" Toggle folding mode between syntax and manual
 function! s:ToggleFold()
-  if &foldmethod == 'manual'
+  if &foldmethod ==# 'manual'
     let &l:foldmethod = 'syntax'
   else
     let &l:foldmethod = 'manual'
   endif
   echo 'foldmethod is now ' . &l:foldmethod
 endfunction
-" ---------------------------------------------------------------------------- "
 
-" ------------------------------ Keybindings -------------------------------- "
-" Allow saving of files as sudo with :w!! when I forgot to start vim using sudo.
-cmap w!! w !sudo tee > /dev/null %
-" Make j and k move down/up through every line even if it is wrapped
-" Hint: Use `gq` to format lines to fit 80 characters
-nmap j gj
-nmap k gk
-" Map escape on ;; - Two semicolons are easy to type.
-imap ;; <Esc>
-" Make Y act like the other capital letters
-nnoremap Y y$
-" Play back macro in q with Q
-nnoremap Q @q
-" Opposite of Shift+j down
-"nmap <leader>j i<CR><Esc>k$
-" Opposite of Shift+j up
-"nmap <leader>k i<CR><Esc>ddkP$
-" Close the current buffer without closing the split
-nmap <leader>t :Bclose<CR>
-" QuickSave
-nmap <leader>s :update<CR>
-" Disable search highlighting
-nmap <leader>q :nohlsearch<CR>
-" Reselect visual selection after < and >
-vmap > >gv
-vmap < <gv
-" Swap buffers
-nmap <C-m> :e#<CR>
-" Next buffer
-nmap <C-n> :bnext<CR>
-" previous buffer
-nmap <C-b> :bprev<CR>
-" ...and remove them
-nmap <silent> <leader>W :let _s=@/<Bar>:%s/\s\+$//e<Bar>:let @/=_s<Bar>:nohl<CR>
-" Toggle the folding mode between syntax and manual
-nmap <Leader>ff :call <SID>ToggleFold()<CR>
-" Toggle Background Color
-noremap <F10> :Invbg<CR>
-" Toggle between line or column highlight
-" nnoremap <Leader>c :set cursorline! cursorcolumn!<CR>
-" Toggle line wraping
-nmap <leader>N :set wrap!<CR>
-" Toggle Scrollbind
-nmap <leader>D :set scb!<CR>
-" Toggle line numbers
-nmap <leader>l :set number!<CR>
-" Toggle diff mode
-nmap <leader>d :windo set diff!<CR>
-" Toggle paste mode
-nmap <leader>p :set paste!<CR>
-" Redraw
-nmap <C-L> :redraw!<CR>
-" Saner command-line history
-cnoremap <c-n>  <down>
-cnoremap <c-p>  <up>
-" Saner behavior of n and N
+
+" ------------------------------- Keybindings -------------------------------- "
+
+" Editing & escaping
+"   ;;        - Quick escape from Insert mode
+"   Y         - Yank to end of line (consistent with D and C)
+"   Q         - Replay macro stored in register 'q'
+"   > / <     - Keep visual selection after indenting
+inoremap ;; <Esc>
+nnoremap Y  y$
+nnoremap Q  @q
+xnoremap >  >gv
+xnoremap <  <gv
+" Quickly edit a macro in register:
+" nnoremap <leader>Q :<C-u><C-r>='let @'. v:register .' = '. string(getreg(v:register))<CR><C-f><Left>
+
+" Saving & buffers
+"   <leader>s        - Save only if modified
+"   <leader><leader> - Swap to alternate (previous) buffer
+"   <C-n> / <C-b>    - Next / previous buffer
+"   :w!!             - Write file via sudo when opened without privileges
+nnoremap <leader>s        :update<CR>
+nnoremap <leader><leader> <C-^>
+nnoremap <C-n>            :bnext<CR>
+nnoremap <C-b>            :bprev<CR>
+cnoremap <expr> w!! (getcmdtype() ==# ':' && getcmdline() ==# '')
+      \ ? 'w !sudo tee > /dev/null %:S'
+      \ : 'w!!'
+
+" Navigation & search
+"   j / k            - Move by display lines unless a count is given (e.g. 5j)
+"                      (Hint: use `gq` to hard-wrap lines to 80 characters)
+"   n / N            - Always search forward ('n') and backward ('N')
+"   <C-n> / <C-p>    - Filter command-line history
+"   <leader>q        - Clear search highlighting
+"   <C-l>            - Redraw screen
+nnoremap <expr> j  (v:count == 0 ? 'gj' : 'j')
+nnoremap <expr> k  (v:count == 0 ? 'gk' : 'k')
 nnoremap <expr> n  'Nn'[v:searchforward]
 nnoremap <expr> N  'nN'[v:searchforward]
-" Quickly edit your macros
-" nnoremap <leader>Q  :<c-u><c-r>='let @'. v:register .' = '. string(getreg(v:register))<cr><c-f><left>
-" Simplify merging and diffing
-map ] ]c
-map [ [c
-" ---------------------------------------------------------------------------- "
+cnoremap <C-n>     <Down>
+cnoremap <C-p>     <Up>
+nnoremap <leader>q :nohlsearch<CR>
+nnoremap <C-l>     :redraw!<CR>
 
-" ------------------------------- Color Fun ---------------------------------- "
-" Setup solarized
+" Toggles
+"   <leader>ff - Folding mode (syntax / manual)
+"   <leader>N  - Line wrapping
+"   <leader>D  - Scrollbind
+"   <leader>l  - Line numbers
+"   <leader>d  - Diff mode across splits
+"   <leader>p  - Paste mode
+nnoremap <leader>ff :call <SID>ToggleFold()<CR>
+nnoremap <leader>N  :set wrap!<CR>
+nnoremap <leader>D  :set scb!<CR>
+nnoremap <leader>l  :set number!<CR>
+nnoremap <leader>d  :windo set diff!<CR>
+nnoremap <leader>p  :set paste!<CR>
+" nnoremap <leader>c :set cursorline! cursorcolumn!<CR>
+
+" Diff mode shortcuts (jump between hunks with ] / [ only when diffing)
+nnoremap <expr> ] &diff ? ']c' : ']'
+nnoremap <expr> [ &diff ? '[c' : '['
+
+
+" -------------------------------- Color Fun --------------------------------- "
+
+" Enable 24-bit truecolor where supported (skip macOS Terminal.app & Linux VT)
+if has('termguicolors') && $TERM_PROGRAM !=# 'Apple_Terminal' && &term !=# 'linux'
+  if !has('gui_running') && &term =~# '^\%(screen\|tmux\)'
+    let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
+    let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
+  endif
+  set termguicolors
+elseif !has('gui_running') && &term !=# 'linux'
+  set t_Co=256
+endif
+
 function! SetupSolarized()
-  " Set coloring to 256
-  set t_Co=256
-  " Use the solarized color scheme
-  colorscheme solarized
-  let g:solarized_termcolors=256
-  " low or normal or high
-  let g:solarized_contrast="high"
-  let g:solarized_visibility="high"
-  " highlight current line
-  " set cursorline
-  hi CursorLine term=bold cterm=bold ctermbg=darkgrey ctermfg=white guibg=darkgrey guifg=white
+  let g:solarized_termcolors = 256
+  let g:solarized_contrast   = 'high'         " low | normal | high
+  let g:solarized_visibility = 'high'         " low | normal | high
+  silent! colorscheme solarized
+  hi CursorLine   term=bold cterm=bold ctermbg=darkgrey ctermfg=white guibg=darkgrey guifg=white
   hi CursorColumn term=bold cterm=bold ctermbg=darkgrey ctermfg=white guibg=darkgrey guifg=white
 endfunction
 
-" Setup gruvbox
 function! SetupGruvbox()
-  " Set coloring to 256
-  set t_Co=256
-  " Use the solarized color scheme
-  colorscheme gruvbox
-  " highlight current line
-  " set cursorline
-  hi CursorLine term=bold cterm=bold ctermbg=darkgrey ctermfg=white guibg=darkgrey guifg=white
+  silent! colorscheme gruvbox
+  hi CursorLine   term=bold cterm=bold ctermbg=darkgrey ctermfg=white guibg=darkgrey guifg=white
   hi CursorColumn term=bold cterm=bold ctermbg=darkgrey ctermfg=white guibg=darkgrey guifg=white
 endfunction
 
-" Setup light background
 function! LightBG()
+  set background=light
   " call SetupSolarized()
   call SetupGruvbox()
-  set bg=light
-  hi Normal guibg=white guifg=black
-  " let g:airline_theme='solarized'
-  let g:airline_theme='gruvbox'
+  " let g:airline_theme = 'solarized'
+  let g:airline_theme = 'gruvbox'
 endfunction
 
-" Setup dark background
 function! DarkBG()
+  set background=dark
   " call SetupSolarized()
   call SetupGruvbox()
-  set bg=dark
-  hi Normal guibg=black guifg=white
-  let g:airline_theme='gruvbox'
+  let g:airline_theme = 'gruvbox'
 endfunction
 
-" Toggle Background Color
 function! ReverseBackground()
-  let Mysyn=&syntax
-  if &bg=="light"
+  if &background ==# 'light'
     call DarkBG()
   else
     call LightBG()
   endif
-  AirlineRefresh
-  IndentGuidesEnable
-  syn on
-  exe "set syntax=" . Mysyn
-  " echo "now syntax is "&syntax
+  if exists(':AirlineRefresh')
+    AirlineRefresh
+  endif
+  if exists(':IndentGuidesEnable')
+    IndentGuidesEnable
+  endif
 endfunction
+
 command! Invbg call ReverseBackground()
 
-" Default Color setting
+" Default theme
 call DarkBG()
 " call LightBG()
-" ---------------------------------------------------------------------------- "
-" -------------------------------- Functions --------------------------------- "
-" :[range]SortGroup[!] [n|f|o|b|x] /{pattern}/
-" e.g. :SortGroup /^header/
-" e.g. :SortGroup n /^header/
-" See :h :sort for details
 
+
+" ----------------------------- Custom Functions ----------------------------- "
+
+" :[range]SortGroup[!] [n|f|o|b|x] /{pattern}/
+"   e.g. :SortGroup /^header/
+"   e.g. :SortGroup n /^header/
+" See :help :sort for flag details.
 function! s:sort_by_header(bang, pat) range
-  let pat = a:pat
-  let opts = ""
-  if pat =~ '^\s*[nfxbo]\s'
+  let pat  = a:pat
+  let opts = ''
+
+  if pat =~# '^\s*[nfxbo]\s'
     let opts = matchstr(pat, '^\s*\zs[nfxbo]')
-    let pat = matchstr(pat, '^\s*[nfxbo]\s*\zs.*')
+    let pat  = matchstr(pat, '^\s*[nfxbo]\s*\zs.*')
   endif
+
   let pat = substitute(pat, '^\s*', '', '')
   let pat = substitute(pat, '\s*$', '', '')
   let sep = '/'
-  if len(pat) > 0 && pat[0] == matchstr(pat, '.$') && pat[0] =~ '\W'
+
+  if len(pat) > 0 && pat[0] ==# matchstr(pat, '.$') && pat[0] =~# '\W'
     let [sep, pat] = [pat[0], pat[1:-2]]
   endif
-  if pat == ''
+  if pat ==# ''
     let pat = @/
   endif
 
@@ -489,30 +437,37 @@ function! s:sort_by_header(bang, pat) range
   execute a:firstline . ',' . a:lastline . 'g' . sep . pat . sep . 'call add(ranges, line("."))'
 
   let converters = {
-        \ 'n': {s-> str2nr(matchstr(s, '-\?\d\+.*'))},
-        \ 'x': {s-> str2nr(matchstr(s, '-\?\%(0[xX]\)\?\x\+.*'), 16)},
-        \ 'o': {s-> str2nr(matchstr(s, '-\?\%(0\)\?\x\+.*'), 8)},
-        \ 'b': {s-> str2nr(matchstr(s, '-\?\%(0[bB]\)\?\x\+.*'), 2)},
-        \ 'f': {s-> str2float(matchstr(s, '-\?\d\+.*'))},
+        \ 'n': {s -> str2nr(matchstr(s, '-\?\d\+.*'))},
+        \ 'x': {s -> str2nr(matchstr(s, '-\?\%(0[xX]\)\?\x\+.*'), 16)},
+        \ 'o': {s -> str2nr(matchstr(s, '-\?\%(0\)\?[0-7]\+.*'), 8)},
+        \ 'b': {s -> str2nr(matchstr(s, '-\?\%(0[bB]\)\?[01]\+.*'), 2)},
+        \ 'f': {s -> str2float(matchstr(s, '-\?\d\+.*'))},
         \ }
+
   let arr = []
   for i in range(len(ranges))
-    let end = max([get(ranges, i+1, a:lastline+1) - 1, ranges[i]])
-    let line = getline(ranges[i])
-    let d = {}
-    let d.key = call(get(converters, opts, {s->s}), [strpart(line, match(line, pat))])
+    let end     = max([get(ranges, i + 1, a:lastline + 1) - 1, ranges[i]])
+    let line    = getline(ranges[i])
+    let d       = {}
+    let d.key   = call(get(converters, opts, {s -> s}), [strpart(line, match(line, pat))])
     let d.group = getline(ranges[i], end)
     call add(arr, d)
   endfor
-  call sort(arr, {a,b -> a.key == b.key ? 0 : (a.key < b.key ? -1 : 1)})
+
+  call sort(arr, {a, b -> a.key == b.key ? 0 : (a.key < b.key ? -1 : 1)})
   if a:bang
     call reverse(arr)
   endif
+
   let lines = []
   call map(arr, 'extend(lines, v:val.group)')
-  let start = max([a:firstline, get(ranges, 0, 0)])
-  call setline(start, lines)
-  call setpos("'[", start)
-  call setpos("']", start+len(lines)-1)
+  if !empty(lines)
+    let start = max([a:firstline, get(ranges, 0, 0)])
+    call setline(start, lines)
+    call setpos("'[", [0, start, 1, 0])
+    call setpos("']", [0, start + len(lines) - 1, 1, 0])
+  endif
 endfunction
-command! -range=% -bang -nargs=+ SortGroup <line1>,<line2>call <SID>sort_by_header(<bang>0, <q-args>)
+
+command! -range=% -bang -nargs=+ SortGroup
+      \ <line1>,<line2>call <SID>sort_by_header(<bang>0, <q-args>)
