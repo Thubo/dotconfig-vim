@@ -216,12 +216,22 @@ set softtabstop=2
 set autoindent
 
 " Diff behavior (vertical splits, ignore whitespace, modern algorithms)
-set diffopt+=vertical,iwhite
-if has('patch-8.1.0360')
-  set diffopt+=algorithm:patience
-endif
-if has('patch-9.1.1009')
-  set diffopt+=linematch:60
+if exists('&diffopt')
+  set diffopt+=vertical,iwhite
+  " Guard with try/catch: macOS system Vim strips xdiff while still reporting
+  " patch-8.1.0360+, causing E474 on algorithm:patience.
+  if has('patch-8.1.0360')
+    try
+      set diffopt+=algorithm:patience
+    catch /E474:/
+    endtry
+  endif
+  if has('patch-9.1.1009')
+    try
+      set diffopt+=linematch:60
+    catch /E474:/
+    endtry
+  endif
 endif
 
 " General autocmds
